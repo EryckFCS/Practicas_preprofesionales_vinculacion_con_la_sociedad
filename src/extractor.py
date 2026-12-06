@@ -489,7 +489,7 @@ def parse_section(df, section_name):
 
     # If all pct values are 0 but counts exist, compute pct from total (postgrad datae issue)
     total_count = sum(v['count'] for v in results.values())
-    if total_count > 0 and all(v['pct'] == 0.0 for v in results.values()):
+    if total_count > 0 and all(abs(v['pct']) <= 1e-12 for v in results.values()):
         for key in results:
             results[key]['pct'] = results[key]['count'] / total_count
 

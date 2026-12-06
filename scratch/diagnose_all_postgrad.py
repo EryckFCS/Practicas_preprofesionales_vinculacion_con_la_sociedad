@@ -52,7 +52,7 @@ for r_id in reports:
                 try:
                     val = float(clean)
                     has_numeric = True
-                    if val != 0.0:
+                    if abs(val) > 1e-12:
                         all_zeros = False
                 except ValueError:
                     pass
